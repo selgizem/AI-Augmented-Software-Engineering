@@ -1,0 +1,3 @@
+# Week 7 starter — local overrides for the root .gitignore
+# Allow evidence log files to be tracked (root *.log rule would otherwise exclude them)
+!evidence/*.log

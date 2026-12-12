@@ -1,0 +1,46 @@
+CUSTOM RULE BEFORE STATE
+========================
+Rule file : semgrep-rules/hardcoded-secret.yaml
+Test input: /tmp/test_secrets_before.py (dummy values — real secrets NOT recorded)
+
+Test file contents (redacted):
+  API_KEY = "sk-live-TESTKEY-not-real"        # pattern: ^"sk-live-
+  SECRET_TOKEN = "supersecret-TESTTOKEN-not-real"  # pattern: ^"supersecret-
+
+
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 1 file with 2 Code rules:
+  Scanning 1 file with 2 python rules.
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 2 (2 blocking)
+ • Rules run: 2
+ • Targets scanned: 1
+ • Parsed lines: ~100.0%
+Ran 2 rules on 1 file: 2 findings.
+
+
+┌─────────────────┐
+│ 2 Code Findings │
+└─────────────────┘
+
+    /tmp/test_secrets_before.py
+   ❯❯❱ semgrep-rules.hardcoded-api-key-assignment
+          ❰❰ Blocking ❱❱
+          Hardcoded API key detected in variable 'API_KEY'. Move secrets to environment variables and read
+          them with os.environ.get().
+
+            4┆ API_KEY = "sk-live-TESTKEY-not-real"
+
+   ❯❯❱ semgrep-rules.hardcoded-secret-token-assignment
+          ❰❰ Blocking ❱❱
+          Hardcoded secret token detected in variable 'SECRET_TOKEN'. Move secrets to environment variables
+          and read them with os.environ.get().
+
+            5┆ SECRET_TOKEN = "supersecret-TESTTOKEN-not-real"

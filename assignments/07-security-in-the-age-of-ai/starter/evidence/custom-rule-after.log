@@ -1,0 +1,27 @@
+CUSTOM RULE AFTER STATE
+=======================
+Rule file : semgrep-rules/hardcoded-secret.yaml
+Scanned   : main.py (after Fix 2 — secrets moved to os.environ.get())
+
+
+┌─────────────┐
+│ Scan Status │
+└─────────────┘
+  Scanning 6 files tracked by git with 2 Code rules:
+  Scanning 2 files with 2 python rules.
+
+
+┌──────────────┐
+│ Scan Summary │
+└──────────────┘
+✅ Scan completed successfully.
+ • Findings: 0 (0 blocking)
+ • Rules run: 2
+ • Targets scanned: 2
+ • Parsed lines: ~100.0%
+ • Scan was limited to files tracked by git
+Ran 2 rules on 2 files: 0 findings.
+
+Fixed code (main.py):
+  API_KEY = os.environ.get("BOOKSTORE_API_KEY", "")
+  SECRET_TOKEN = os.environ.get("BOOKSTORE_SECRET_TOKEN", "")
